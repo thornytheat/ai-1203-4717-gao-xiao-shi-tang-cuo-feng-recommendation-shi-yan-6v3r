@@ -1,0 +1,117 @@
+{
+  "scenario_name": "dirty_out_of_order_and_extreme_values",
+  "experiment_id": "exp_north_lunch_stagger_v1",
+  "cutoff_ts": 1764734000,
+  "dining_requests": [
+    {
+      "request_id": "req-dirty-001",
+      "student_id": "stu9001",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764735000,
+      "stall_candidates": [
+        "N1-01",
+        "N1-03"
+      ]
+    },
+    {
+      "request_id": "req-dirty-002",
+      "student_id": "stu9002",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764735600,
+      "stall_candidates": [
+        "N1-02",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-dirty-003-late-5m",
+      "student_id": "stu9003",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764735300,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02"
+      ]
+    },
+    {
+      "request_id": "req-dirty-004-late-10m",
+      "student_id": "stu9004",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764735000,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-dirty-005-too-late-25m",
+      "student_id": "stu9005",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734100,
+      "stall_candidates": [
+        "N1-01"
+      ]
+    }
+  ],
+  "observed_arm_counts": {
+    "control": 120,
+    "stagger_eta_penalized": 110,
+    "stagger_ips_balanced": 0
+  },
+  "extreme_arm_logits": {
+    "control": 500.0,
+    "stagger_eta_penalized": 499.2,
+    "stagger_ips_balanced": -500.0
+  },
+  "alert_eval_samples": {
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scores": [
+      0.12,
+      0.34,
+      0.05,
+      0.41,
+      0.22,
+      0.18,
+      0.09,
+      0.27
+    ]
+  },
+  "post_kill_requests": [
+    {
+      "request_id": "req-dirty-post-001",
+      "student_id": "stu9101",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764735700,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02"
+      ]
+    },
+    {
+      "request_id": "req-dirty-post-002",
+      "student_id": "stu9102",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764735730,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04"
+      ]
+    }
+  ]
+}

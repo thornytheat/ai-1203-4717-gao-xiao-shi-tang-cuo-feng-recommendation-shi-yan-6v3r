@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "campus-canteen-ab"
+version = "1.0.0"
+description = "Campus canteen off-peak recommendation A-B experimentation, slot mutex matrix, SRM audit, and automatic kill-switch backend."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+campus-canteen-ab = "campus_canteen_ab.cli:main"

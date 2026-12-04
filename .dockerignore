@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.pytest_cache/
+.mypy_cache/
+var/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.DS_Store

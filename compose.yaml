@@ -1,0 +1,19 @@
+services:
+  campus-canteen-ab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: campus-canteen-ab
+    ports:
+      - "18336:8000"
+    environment:
+      PYTHONPATH: /app/src
+      CANTEEN_AB_DB: /app/var/canteen_ab.sqlite3
+      CANTEEN_AB_CONFIG_DIR: /app/configs
+      CANTEEN_AB_EXPORT_DIR: /app/var/exports
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

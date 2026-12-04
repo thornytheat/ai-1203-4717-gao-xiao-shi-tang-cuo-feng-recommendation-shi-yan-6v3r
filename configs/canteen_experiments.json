@@ -1,0 +1,103 @@
+{
+  "catalog_revision": "2026.12-autumn-term",
+  "total_buckets_default": 10000,
+  "layers": [
+    {
+      "layer_id": "layer_stagger_rank",
+      "layer_name": "午晚高峰错峰重排正交层",
+      "salt": "campus-stagger-rank-salt-v3",
+      "total_buckets": 10000,
+      "mutex_group": "home_feed_rank"
+    },
+    {
+      "layer_id": "layer_coupon_nudge",
+      "layer_name": "空闲窗口折扣引导正交层",
+      "salt": "campus-coupon-nudge-salt-v2",
+      "total_buckets": 10000,
+      "mutex_group": "incentive_nudge"
+    },
+    {
+      "layer_id": "layer_pickup_eta",
+      "layer_name": "取餐排队时长透出正交层",
+      "salt": "campus-pickup-eta-salt-v1",
+      "total_buckets": 10000,
+      "mutex_group": "eta_display"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "name": "北园一食堂午高峰错峰排序实验",
+      "layer_id": "layer_stagger_rank",
+      "canteen_id": "north_hall_1",
+      "meal_periods": ["lunch"],
+      "target_stalls": ["N1-01", "N1-02", "N1-03", "N1-04"],
+      "control_arm": "control",
+      "arm_weights": {
+        "control": 0.34,
+        "stagger_eta_penalized": 0.33,
+        "stagger_ips_balanced": 0.33
+      },
+      "status": "ACTIVE",
+      "priority": 10
+    },
+    {
+      "experiment_id": "exp_north_dinner_stagger_v1",
+      "name": "北园一食堂晚高峰错峰排序实验",
+      "layer_id": "layer_stagger_rank",
+      "canteen_id": "north_hall_1",
+      "meal_periods": ["dinner"],
+      "target_stalls": ["N1-01", "N1-02", "N1-05"],
+      "control_arm": "control",
+      "arm_weights": {
+        "control": 0.5,
+        "stagger_dinner_light": 0.5
+      },
+      "status": "ACTIVE",
+      "priority": 20
+    },
+    {
+      "experiment_id": "exp_north_lunch_coupon_v1",
+      "name": "北园一食堂低排队档口立减券实验",
+      "layer_id": "layer_coupon_nudge",
+      "canteen_id": "north_hall_1",
+      "meal_periods": ["lunch"],
+      "target_stalls": ["N1-03", "N1-04", "N1-06"],
+      "control_arm": "control",
+      "arm_weights": {
+        "control": 0.4,
+        "coupon_2yuan_idle": 0.3,
+        "coupon_3yuan_offpeak": 0.3
+      },
+      "status": "ACTIVE",
+      "priority": 15
+    },
+    {
+      "experiment_id": "exp_south_lunch_eta_v1",
+      "name": "南园二食堂动态预计取餐倒计时实验",
+      "layer_id": "layer_pickup_eta",
+      "canteen_id": "south_hall_2",
+      "meal_periods": ["lunch", "dinner"],
+      "target_stalls": ["S2-01", "S2-02", "S2-03"],
+      "control_arm": "control",
+      "arm_weights": {
+        "control": 0.5,
+        "eta_live_badge": 0.5
+      },
+      "status": "ACTIVE",
+      "priority": 10
+    }
+  ],
+  "dependency_edges": [
+    {
+      "upstream_id": "layer_stagger_rank",
+      "downstream_id": "layer_pickup_eta",
+      "relation": "score_feeds_eta_card"
+    },
+    {
+      "upstream_id": "layer_coupon_nudge",
+      "downstream_id": "layer_pickup_eta",
+      "relation": "discount_badge_order"
+    }
+  ]
+}

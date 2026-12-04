@@ -1,0 +1,1402 @@
+{
+  "scenario_name": "queue_sla_degradation_rollback",
+  "experiment_id": "exp_north_lunch_stagger_v1",
+  "cutoff_ts": 1764740000,
+  "dining_requests": [
+    {
+      "request_id": "req-lunch-norm-001",
+      "student_id": "stu20260001",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734415,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-002",
+      "student_id": "stu20260002",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734430,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-003",
+      "student_id": "stu20260003",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734445,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-004",
+      "student_id": "stu20260004",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734460,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-005",
+      "student_id": "stu20260005",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734475,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-006",
+      "student_id": "stu20260006",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734490,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-007",
+      "student_id": "stu20260007",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734505,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-008",
+      "student_id": "stu20260008",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734520,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-009",
+      "student_id": "stu20260009",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734535,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-010",
+      "student_id": "stu20260010",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734550,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-011",
+      "student_id": "stu20260011",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734565,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-012",
+      "student_id": "stu20260012",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734580,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    }
+  ],
+  "observed_arm_counts": {
+    "control": 340,
+    "stagger_eta_penalized": 332,
+    "stagger_ips_balanced": 328
+  },
+  "queue_telemetry_events": [
+    {
+      "event_id": "hist-burst-001",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764739130,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-burst-002",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764739160,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-burst-003",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764739190,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-burst-004",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764739220,
+      "wait_seconds": 220.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-burst-005",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764739250,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-burst-006",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764739280,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-burst-007",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764739310,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-burst-008",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764739340,
+      "wait_seconds": 220.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-burst-009",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764739370,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-burst-010",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764739400,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-burst-011",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764739430,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-burst-012",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764739460,
+      "wait_seconds": 220.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-burst-013",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764739490,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-burst-014",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764739520,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-burst-015",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764739550,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-burst-016",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764739580,
+      "wait_seconds": 220.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-burst-017",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764739610,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-burst-018",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764739640,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-burst-019",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764739670,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-burst-020",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764739700,
+      "wait_seconds": 220.0,
+      "cancelled": true,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-burst-021",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764739730,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-burst-022",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764739760,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-burst-023",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764739790,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-burst-024",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764739820,
+      "wait_seconds": 220.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ctrl-000",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740000,
+      "wait_seconds": 240.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-treat-000",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740005,
+      "wait_seconds": 410.0,
+      "cancelled": true,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ips-000",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740010,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ctrl-001",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740015,
+      "wait_seconds": 252.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-treat-001",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740020,
+      "wait_seconds": 475.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ips-001",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740025,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ctrl-002",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740030,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-treat-002",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740035,
+      "wait_seconds": 540.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ips-002",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740040,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ctrl-003",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740045,
+      "wait_seconds": 276.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-treat-003",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740050,
+      "wait_seconds": 605.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ips-003",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740055,
+      "wait_seconds": 280.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ctrl-004",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740060,
+      "wait_seconds": 240.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-treat-004",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740065,
+      "wait_seconds": 670.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ips-004",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740070,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ctrl-005",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740075,
+      "wait_seconds": 252.0,
+      "cancelled": true,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-treat-005",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740080,
+      "wait_seconds": 735.0,
+      "cancelled": true,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ips-005",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740085,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ctrl-006",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740090,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-treat-006",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740095,
+      "wait_seconds": 410.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ips-006",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740100,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ctrl-007",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740105,
+      "wait_seconds": 276.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-treat-007",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740110,
+      "wait_seconds": 475.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ips-007",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740115,
+      "wait_seconds": 280.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ctrl-008",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740120,
+      "wait_seconds": 240.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-treat-008",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740125,
+      "wait_seconds": 540.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ips-008",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740130,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ctrl-009",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740135,
+      "wait_seconds": 252.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-treat-009",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740140,
+      "wait_seconds": 605.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ips-009",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740145,
+      "wait_seconds": 250.0,
+      "cancelled": true,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ctrl-010",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740150,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-treat-010",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740155,
+      "wait_seconds": 670.0,
+      "cancelled": true,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ips-010",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740160,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ctrl-011",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740165,
+      "wait_seconds": 276.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-treat-011",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740170,
+      "wait_seconds": 735.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ips-011",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740175,
+      "wait_seconds": 280.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ctrl-012",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740180,
+      "wait_seconds": 240.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-treat-012",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740185,
+      "wait_seconds": 410.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ips-012",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740190,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ctrl-013",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740195,
+      "wait_seconds": 252.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-treat-013",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740200,
+      "wait_seconds": 475.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ips-013",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740205,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ctrl-014",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740210,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-treat-014",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740215,
+      "wait_seconds": 540.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ips-014",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740220,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ctrl-015",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740225,
+      "wait_seconds": 276.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-treat-015",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740230,
+      "wait_seconds": 605.0,
+      "cancelled": true,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ips-015",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740235,
+      "wait_seconds": 280.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ctrl-016",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740240,
+      "wait_seconds": 240.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-treat-016",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740245,
+      "wait_seconds": 670.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ips-016",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740250,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ctrl-017",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740255,
+      "wait_seconds": 252.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-treat-017",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740260,
+      "wait_seconds": 735.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ips-017",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740265,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ctrl-018",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740270,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-treat-018",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740275,
+      "wait_seconds": 410.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ips-018",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740280,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ctrl-019",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740285,
+      "wait_seconds": 276.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-treat-019",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740290,
+      "wait_seconds": 475.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ips-019",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740295,
+      "wait_seconds": 280.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ctrl-020",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740300,
+      "wait_seconds": 240.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-treat-020",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740305,
+      "wait_seconds": 540.0,
+      "cancelled": true,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ips-020",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740310,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ctrl-021",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740315,
+      "wait_seconds": 252.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-treat-021",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740320,
+      "wait_seconds": 605.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ips-021",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740325,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ctrl-022",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740330,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-treat-022",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740335,
+      "wait_seconds": 670.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ips-022",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764740340,
+      "wait_seconds": 265.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-burst-ctrl-023",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740345,
+      "wait_seconds": 276.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-treat-023",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740350,
+      "wait_seconds": 735.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ips-023",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764740355,
+      "wait_seconds": 280.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-burst-ctrl-024",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740360,
+      "wait_seconds": 240.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-treat-024",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740365,
+      "wait_seconds": 410.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ips-024",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764740370,
+      "wait_seconds": 235.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-burst-ctrl-025",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740375,
+      "wait_seconds": 252.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-treat-025",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740380,
+      "wait_seconds": 475.0,
+      "cancelled": true,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-burst-ips-025",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764740385,
+      "wait_seconds": 250.0,
+      "cancelled": false,
+      "display_position": 2
+    }
+  ],
+  "post_kill_requests": [
+    {
+      "request_id": "req-post-kill-001",
+      "student_id": "stu77001",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764740910,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03"
+      ]
+    },
+    {
+      "request_id": "req-post-kill-002",
+      "student_id": "stu77002",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764740920,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03"
+      ]
+    },
+    {
+      "request_id": "req-post-kill-003",
+      "student_id": "stu77003",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764740930,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03"
+      ]
+    },
+    {
+      "request_id": "req-post-kill-004",
+      "student_id": "stu77004",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764740940,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03"
+      ]
+    },
+    {
+      "request_id": "req-post-kill-005",
+      "student_id": "stu77005",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764740950,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03"
+      ]
+    },
+    {
+      "request_id": "req-post-kill-006",
+      "student_id": "stu77006",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764740960,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03"
+      ]
+    },
+    {
+      "request_id": "req-post-kill-007",
+      "student_id": "stu77007",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764740970,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03"
+      ]
+    },
+    {
+      "request_id": "req-post-kill-008",
+      "student_id": "stu77008",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764740980,
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03"
+      ]
+    }
+  ]
+}

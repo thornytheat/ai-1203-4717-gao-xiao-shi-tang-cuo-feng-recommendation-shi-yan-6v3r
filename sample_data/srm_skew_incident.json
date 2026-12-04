@@ -1,0 +1,212 @@
+{
+  "scenario_name": "srm_traffic_skew_incident",
+  "experiment_id": "exp_north_lunch_coupon_v1",
+  "observed_arm_counts": {
+    "control": 620,
+    "coupon_2yuan_idle": 210,
+    "coupon_3yuan_offpeak": 170
+  },
+  "dining_requests": [
+    {
+      "request_id": "req-srm-001",
+      "student_id": "stu88001",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742010,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-002",
+      "student_id": "stu88002",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742020,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-003",
+      "student_id": "stu88003",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742030,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-004",
+      "student_id": "stu88004",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742040,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-005",
+      "student_id": "stu88005",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742050,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-006",
+      "student_id": "stu88006",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742060,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-007",
+      "student_id": "stu88007",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742070,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-008",
+      "student_id": "stu88008",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742080,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-009",
+      "student_id": "stu88009",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742090,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-010",
+      "student_id": "stu88010",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742100,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-011",
+      "student_id": "stu88011",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742110,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    },
+    {
+      "request_id": "req-srm-012",
+      "student_id": "stu88012",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742120,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04",
+        "N1-06"
+      ]
+    }
+  ],
+  "post_kill_requests": [
+    {
+      "request_id": "req-srm-post-001",
+      "student_id": "stu89001",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742510,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-srm-post-002",
+      "student_id": "stu89002",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742520,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-srm-post-003",
+      "student_id": "stu89003",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742530,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-srm-post-004",
+      "student_id": "stu89004",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742540,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-srm-post-005",
+      "student_id": "stu89005",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764742550,
+      "stall_candidates": [
+        "N1-03",
+        "N1-04"
+      ]
+    }
+  ]
+}

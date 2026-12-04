@@ -1,0 +1,1707 @@
+{
+  "scenario_name": "north_hall_lunch_peak_healthy",
+  "experiment_id": "exp_north_lunch_stagger_v1",
+  "cutoff_ts": 1764734000,
+  "dining_requests": [
+    {
+      "request_id": "req-lunch-norm-001",
+      "student_id": "stu20260001",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734415,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-002",
+      "student_id": "stu20260002",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734430,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-003",
+      "student_id": "stu20260003",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734445,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-004",
+      "student_id": "stu20260004",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734460,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-005",
+      "student_id": "stu20260005",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734475,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-006",
+      "student_id": "stu20260006",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734490,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-007",
+      "student_id": "stu20260007",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734505,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-008",
+      "student_id": "stu20260008",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734520,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-009",
+      "student_id": "stu20260009",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734535,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-010",
+      "student_id": "stu20260010",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734550,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-011",
+      "student_id": "stu20260011",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734565,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-012",
+      "student_id": "stu20260012",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734580,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-013",
+      "student_id": "stu20260013",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734595,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-014",
+      "student_id": "stu20260014",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734610,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-015",
+      "student_id": "stu20260015",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734625,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-016",
+      "student_id": "stu20260016",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734640,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-017",
+      "student_id": "stu20260017",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734655,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-018",
+      "student_id": "stu20260018",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734670,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-019",
+      "student_id": "stu20260019",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734685,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-020",
+      "student_id": "stu20260020",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734700,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-021",
+      "student_id": "stu20260021",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734715,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-022",
+      "student_id": "stu20260022",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734730,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-023",
+      "student_id": "stu20260023",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734745,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-024",
+      "student_id": "stu20260024",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734760,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-025",
+      "student_id": "stu20260025",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734775,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-026",
+      "student_id": "stu20260026",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734790,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-027",
+      "student_id": "stu20260027",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734805,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-028",
+      "student_id": "stu20260028",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734820,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-029",
+      "student_id": "stu20260029",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734835,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-030",
+      "student_id": "stu20260030",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734850,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-031",
+      "student_id": "stu20260031",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734865,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-032",
+      "student_id": "stu20260032",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734880,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-033",
+      "student_id": "stu20260033",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734895,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-034",
+      "student_id": "stu20260034",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734910,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-035",
+      "student_id": "stu20260035",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734925,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    },
+    {
+      "request_id": "req-lunch-norm-036",
+      "student_id": "stu20260036",
+      "canteen_id": "north_hall_1",
+      "meal_period": "lunch",
+      "event_ts": 1764734940,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "N1-01",
+        "N1-02",
+        "N1-03",
+        "N1-04"
+      ]
+    }
+  ],
+  "observed_arm_counts": {
+    "control": 342,
+    "stagger_eta_penalized": 329,
+    "stagger_ips_balanced": 329
+  },
+  "queue_telemetry_events": [
+    {
+      "event_id": "hist-lunch-001",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764732830,
+      "wait_seconds": 228.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-lunch-002",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764732860,
+      "wait_seconds": 246.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-lunch-003",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764732890,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-lunch-004",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764732920,
+      "wait_seconds": 282.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-lunch-005",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764732950,
+      "wait_seconds": 210.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-lunch-006",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764732980,
+      "wait_seconds": 228.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-lunch-007",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764733010,
+      "wait_seconds": 246.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-lunch-008",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764733040,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-lunch-009",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764733070,
+      "wait_seconds": 282.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-lunch-010",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764733100,
+      "wait_seconds": 210.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-lunch-011",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764733130,
+      "wait_seconds": 228.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-lunch-012",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764733160,
+      "wait_seconds": 246.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-lunch-013",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764733190,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-lunch-014",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764733220,
+      "wait_seconds": 282.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-lunch-015",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764733250,
+      "wait_seconds": 210.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-lunch-016",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764733280,
+      "wait_seconds": 228.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-lunch-017",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764733310,
+      "wait_seconds": 246.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-lunch-018",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764733340,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-lunch-019",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764733370,
+      "wait_seconds": 282.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-lunch-020",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764733400,
+      "wait_seconds": 210.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-lunch-021",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764733430,
+      "wait_seconds": 228.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-lunch-022",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764733460,
+      "wait_seconds": 246.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-lunch-023",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764733490,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-lunch-024",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764733520,
+      "wait_seconds": 282.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-lunch-025",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764733550,
+      "wait_seconds": 210.0,
+      "cancelled": true,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-lunch-026",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764733580,
+      "wait_seconds": 228.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "hist-lunch-027",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764733610,
+      "wait_seconds": 246.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "hist-lunch-028",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764733640,
+      "wait_seconds": 264.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "hist-lunch-029",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764733670,
+      "wait_seconds": 282.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "hist-lunch-030",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764733700,
+      "wait_seconds": 210.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-001",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734000,
+      "wait_seconds": 230.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-002",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734020,
+      "wait_seconds": 244.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-003",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734040,
+      "wait_seconds": 258.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-004",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734060,
+      "wait_seconds": 272.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-005",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734080,
+      "wait_seconds": 286.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-006",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734100,
+      "wait_seconds": 230.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-007",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734120,
+      "wait_seconds": 244.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-008",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734140,
+      "wait_seconds": 258.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-009",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734160,
+      "wait_seconds": 272.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-010",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734180,
+      "wait_seconds": 286.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-011",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734200,
+      "wait_seconds": 230.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-012",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734220,
+      "wait_seconds": 244.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-013",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734240,
+      "wait_seconds": 258.0,
+      "cancelled": true,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-014",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734260,
+      "wait_seconds": 272.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-015",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734280,
+      "wait_seconds": 286.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-016",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734300,
+      "wait_seconds": 230.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-017",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734320,
+      "wait_seconds": 244.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-018",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734340,
+      "wait_seconds": 258.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-019",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734360,
+      "wait_seconds": 272.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-020",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734380,
+      "wait_seconds": 286.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-021",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734400,
+      "wait_seconds": 230.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-022",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734420,
+      "wait_seconds": 244.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-023",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734440,
+      "wait_seconds": 258.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-024",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734460,
+      "wait_seconds": 272.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-025",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "control",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734480,
+      "wait_seconds": 286.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-026",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734000,
+      "wait_seconds": 215.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-027",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734020,
+      "wait_seconds": 229.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-028",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734040,
+      "wait_seconds": 243.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-029",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734060,
+      "wait_seconds": 257.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-030",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734080,
+      "wait_seconds": 271.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-031",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734100,
+      "wait_seconds": 215.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-032",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734120,
+      "wait_seconds": 229.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-033",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734140,
+      "wait_seconds": 243.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-034",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734160,
+      "wait_seconds": 257.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-035",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734180,
+      "wait_seconds": 271.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-036",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734200,
+      "wait_seconds": 215.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-037",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734220,
+      "wait_seconds": 229.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-038",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734240,
+      "wait_seconds": 243.0,
+      "cancelled": true,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-039",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734260,
+      "wait_seconds": 257.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-040",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734280,
+      "wait_seconds": 271.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-041",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734300,
+      "wait_seconds": 215.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-042",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734320,
+      "wait_seconds": 229.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-043",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734340,
+      "wait_seconds": 243.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-044",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734360,
+      "wait_seconds": 257.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-045",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734380,
+      "wait_seconds": 271.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-046",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734400,
+      "wait_seconds": 215.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-047",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734420,
+      "wait_seconds": 229.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-048",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734440,
+      "wait_seconds": 243.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-049",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-01",
+      "event_ts": 1764734460,
+      "wait_seconds": 257.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-050",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_eta_penalized",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-03",
+      "event_ts": 1764734480,
+      "wait_seconds": 271.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-051",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734000,
+      "wait_seconds": 205.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-052",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734020,
+      "wait_seconds": 219.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-053",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734040,
+      "wait_seconds": 233.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-054",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734060,
+      "wait_seconds": 247.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-055",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734080,
+      "wait_seconds": 261.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-056",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734100,
+      "wait_seconds": 205.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-057",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734120,
+      "wait_seconds": 219.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-058",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734140,
+      "wait_seconds": 233.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-059",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734160,
+      "wait_seconds": 247.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-060",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734180,
+      "wait_seconds": 261.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-061",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734200,
+      "wait_seconds": 205.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-062",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734220,
+      "wait_seconds": 219.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-063",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734240,
+      "wait_seconds": 233.0,
+      "cancelled": true,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-064",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734260,
+      "wait_seconds": 247.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-065",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734280,
+      "wait_seconds": 261.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-066",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734300,
+      "wait_seconds": 205.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-067",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734320,
+      "wait_seconds": 219.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-068",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734340,
+      "wait_seconds": 233.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-069",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734360,
+      "wait_seconds": 247.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-070",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734380,
+      "wait_seconds": 261.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-071",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734400,
+      "wait_seconds": 205.0,
+      "cancelled": false,
+      "display_position": 1
+    },
+    {
+      "event_id": "eval-lunch-072",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734420,
+      "wait_seconds": 219.0,
+      "cancelled": false,
+      "display_position": 2
+    },
+    {
+      "event_id": "eval-lunch-073",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734440,
+      "wait_seconds": 233.0,
+      "cancelled": false,
+      "display_position": 3
+    },
+    {
+      "event_id": "eval-lunch-074",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-02",
+      "event_ts": 1764734460,
+      "wait_seconds": 247.0,
+      "cancelled": false,
+      "display_position": 4
+    },
+    {
+      "event_id": "eval-lunch-075",
+      "experiment_id": "exp_north_lunch_stagger_v1",
+      "arm_name": "stagger_ips_balanced",
+      "canteen_id": "north_hall_1",
+      "stall_id": "N1-04",
+      "event_ts": 1764734480,
+      "wait_seconds": 261.0,
+      "cancelled": false,
+      "display_position": 1
+    }
+  ],
+  "stall_candidates_for_ranking": [
+    {
+      "stall_id": "N1-01",
+      "queue_penalty_raw": 42.0,
+      "dish_affinity_raw": 0.72,
+      "kitchen_throughput_raw": 95.0,
+      "display_position": 1,
+      "observed_click_rate": 0.28
+    },
+    {
+      "stall_id": "N1-02",
+      "queue_penalty_raw": 28.0,
+      "dish_affinity_raw": 0.65,
+      "kitchen_throughput_raw": 120.0,
+      "display_position": 2,
+      "observed_click_rate": 0.24
+    },
+    {
+      "stall_id": "N1-03",
+      "queue_penalty_raw": 12.0,
+      "dish_affinity_raw": 0.81,
+      "kitchen_throughput_raw": 155.0,
+      "display_position": 5,
+      "observed_click_rate": 0.22
+    },
+    {
+      "stall_id": "N1-04",
+      "queue_penalty_raw": 18.0,
+      "dish_affinity_raw": 0.74,
+      "kitchen_throughput_raw": 140.0,
+      "display_position": 4,
+      "observed_click_rate": 0.2
+    }
+  ]
+}
