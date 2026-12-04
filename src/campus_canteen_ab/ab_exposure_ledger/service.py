@@ -101,12 +101,20 @@ class AbExposureLedger:
                         f"Invalid experiment_version {item.experiment_version} for {item.experiment_id}"
                     )
                 exposure_id = _build_exposure_id(item)
-                ks_state = state_map.get(
-                    item.experiment_id,
-                    ExperimentStatus.KILLED_FALLBACK_CONTROL.value
-                    if item.reason_code == "KILL_SWITCH_CONTROL_FALLBACK"
-                    else ExperimentStatus.ACTIVE.value,
-                )
+                if item.reason_code in {
+                    "KILL_SWITCH_CONTROL_FALLBACK",
+                    "GUARDRAIL_MEAL_COORDINATED_ROLLBACK",
+                }:
+                    # Both global kill-switch rollback and meal-scoped coordinated
+                    # rollback route the request to the control arm; bind the ledger
+                    # row to the killed/fallback state so the zero-cross-stream
+                    # consistency invariant covers meal-scoped dispositions too.
+                    ks_state = ExperimentStatus.KILLED_FALLBACK_CONTROL.value
+                else:
+                    ks_state = state_map.get(
+                        item.experiment_id,
+                        ExperimentStatus.ACTIVE.value,
+                    )
                 cursor = conn.execute(
                     """
                     INSERT OR IGNORE INTO ab_exposure_ledger (

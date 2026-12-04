@@ -64,6 +64,8 @@ class BucketAssignment:
     watermark_ts: int
     routing_status: str
     reason_code: str
+    guardrail_action: str = ""
+    guardrail_blocked_stalls: tuple[str, ...] = field(default_factory=tuple)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -82,6 +84,8 @@ class BucketAssignment:
             "watermark_ts": self.watermark_ts,
             "routing_status": self.routing_status,
             "reason_code": self.reason_code,
+            "guardrail_action": self.guardrail_action,
+            "guardrail_blocked_stalls": list(self.guardrail_blocked_stalls),
         }
 
 

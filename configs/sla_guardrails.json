@@ -39,6 +39,15 @@
     "require_consecutive_warnings": 2,
     "fallback_arm_name": "control"
   },
+  "guardrail_disposition": {
+    "min_stall_eval_events": 3,
+    "min_stall_history_events": 3,
+    "evidence_max_span_sec": 3600,
+    "coordinated_breach_ratio": 0.5,
+    "max_local_stop_stalls": 2,
+    "min_remaining_ranking_stalls": 2,
+    "enable_linked_rollback": true
+  },
   "watermark": {
     "allowed_lateness_sec": 600
   }

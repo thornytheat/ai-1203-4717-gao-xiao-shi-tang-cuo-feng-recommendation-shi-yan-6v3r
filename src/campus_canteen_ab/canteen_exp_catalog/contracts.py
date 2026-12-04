@@ -34,6 +34,106 @@ class StaleVersionError(CatalogError):
         )
 
 
+@dataclass(frozen=True)
+class VersionConflictDetail:
+    """One experiment whose current version drifted from a batch decision."""
+
+    experiment_id: str
+    expected_version: int
+    current_version: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "experiment_id": self.experiment_id,
+            "expected_version": self.expected_version,
+            "current_version": self.current_version,
+        }
+
+
+class BatchStaleVersionError(StaleVersionError):
+    """Raised when a multi-experiment batch optimistic lock finds any drifted version.
+
+    The catalog transaction rolls back the entire batch so no experiment is mutated.
+    """
+
+    def __init__(self, conflicts: list[VersionConflictDetail] | tuple[VersionConflictDetail, ...]) -> None:
+        self.conflicts = tuple(conflicts)
+        first = self.conflicts[0]
+        super().__init__(first.experiment_id, first.expected_version, first.current_version)
+        self.message = (
+            "Batch version conflict rejected as a whole: "
+            + "; ".join(
+                f"{item.experiment_id}: expected={item.expected_version} current={item.current_version}"
+                for item in self.conflicts
+            )
+        )
+
+    def __str__(self) -> str:
+        return self.message
+
+
+@dataclass(frozen=True)
+class MealSplitOverride:
+    """Meal-period-scoped guardrail override for one experiment.
+
+    ``control_only=True`` forces that meal's traffic to the control arm without
+    rewriting the experiment's canonical ``bucket_slices`` (so other meal periods
+    keep their configured split). ``blocked_stalls`` lists stalls under a local
+    push-stop for that meal.
+    """
+
+    meal_period: str
+    control_only: bool = False
+    blocked_stalls: tuple[str, ...] = field(default_factory=tuple)
+    action_key: str = ""
+    updated_at: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "meal_period": self.meal_period,
+            "control_only": self.control_only,
+            "blocked_stalls": list(self.blocked_stalls),
+            "action_key": self.action_key,
+            "updated_at": self.updated_at,
+        }
+
+    @classmethod
+    def from_dict(cls, payload: dict[str, Any]) -> "MealSplitOverride":
+        return cls(
+            meal_period=str(payload["meal_period"]),
+            control_only=bool(payload.get("control_only", False)),
+            blocked_stalls=tuple(str(item) for item in payload.get("blocked_stalls", [])),
+            action_key=str(payload.get("action_key", "")),
+            updated_at=str(payload.get("updated_at", "")),
+        )
+
+
+@dataclass(frozen=True)
+class MealOverrideChange:
+    """One atomic meal-scoped guardrail change inside a version-checked batch."""
+
+    experiment_id: str
+    meal_period: str
+    action: str
+    stall_ids: tuple[str, ...]
+    expected_version: int
+    actor: str
+    reason: str
+    action_key: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "experiment_id": self.experiment_id,
+            "meal_period": self.meal_period,
+            "action": self.action,
+            "stall_ids": list(self.stall_ids),
+            "expected_version": self.expected_version,
+            "actor": self.actor,
+            "reason": self.reason,
+            "action_key": self.action_key,
+        }
+
+
 class ExperimentStatus(str, Enum):
     ACTIVE = "ACTIVE"
     PAUSED = "PAUSED"
@@ -115,6 +215,7 @@ class CanteenExperiment:
     version: int
     priority: int = 10
     updated_at: str = ""
+    meal_overrides: dict[str, MealSplitOverride] = field(default_factory=dict)
 
     def arm_weight_map(self) -> dict[str, float]:
         if self.total_buckets <= 0:
@@ -123,6 +224,9 @@ class CanteenExperiment:
             item.arm_name: item.bucket_count / float(self.total_buckets)
             for item in self.bucket_slices
         }
+
+    def meal_override(self, meal_period: str) -> MealSplitOverride | None:
+        return self.meal_overrides.get(str(meal_period))
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -139,10 +243,19 @@ class CanteenExperiment:
             "version": self.version,
             "priority": self.priority,
             "updated_at": self.updated_at,
+            "meal_overrides": {
+                key: value.to_dict() for key, value in sorted(self.meal_overrides.items())
+            },
         }
 
     @classmethod
     def from_dict(cls, payload: dict[str, Any]) -> CanteenExperiment:
+        raw_overrides = payload.get("meal_overrides", {}) or {}
+        meal_overrides = {
+            str(key): MealSplitOverride.from_dict(value)
+            for key, value in raw_overrides.items()
+            if isinstance(value, dict)
+        }
         return cls(
             experiment_id=str(payload["experiment_id"]),
             name=str(payload["name"]),
@@ -159,6 +272,7 @@ class CanteenExperiment:
             version=int(payload["version"]),
             priority=int(payload.get("priority", 10)),
             updated_at=str(payload.get("updated_at", "")),
+            meal_overrides=meal_overrides,
         )
 
 

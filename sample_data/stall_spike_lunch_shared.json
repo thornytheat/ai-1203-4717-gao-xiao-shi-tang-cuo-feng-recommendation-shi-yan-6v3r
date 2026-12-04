@@ -1,0 +1,1110 @@
+{
+  "scenario_name": "stall_spike_lunch_local_push_stop_shared_dinner_isolated",
+  "description": "南园二食堂取餐倒计时共享实验(exp_south_lunch_eta_v1, lunch+dinner)：午餐 S2-02 单档口排队暴涨被整场均值掩盖；护栏按可核实档口证据裁定局部停推 S2-02，午餐路由直接携带停推标记，晚餐分流仍保持基线 50/50。",
+  "experiment_id": "exp_south_lunch_eta_v1",
+  "cutoff_ts": 1764740000,
+  "observed_arm_counts": {
+    "control": 500,
+    "eta_live_badge": 500
+  },
+  "dining_requests": [
+    {
+      "request_id": "req-south-pre-000",
+      "student_id": "stu-south-pre-00",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764734400,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-pre-001",
+      "student_id": "stu-south-pre-01",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764734425,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-pre-002",
+      "student_id": "stu-south-pre-02",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764734450,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-pre-003",
+      "student_id": "stu-south-pre-03",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764734475,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-pre-004",
+      "student_id": "stu-south-pre-04",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764734500,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-pre-005",
+      "student_id": "stu-south-pre-05",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764734525,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    }
+  ],
+  "guardrail_disposition": {
+    "meal_period": "lunch",
+    "cutoff_ts": 1764740000,
+    "idempotency_key": "demo-stall-spike-s2-02-lunch-20251203",
+    "actor": "guardrail_daemon",
+    "events": [
+      {
+        "event_id": "hist-S2-01-00",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764736000,
+        "wait_seconds": 185,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-01-01",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764736420,
+        "wait_seconds": 191,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-01-02",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764736840,
+        "wait_seconds": 197,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-01-03",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764737260,
+        "wait_seconds": 203,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-01-04",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764737680,
+        "wait_seconds": 209,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-01-05",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764738100,
+        "wait_seconds": 215,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-01-06",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764738520,
+        "wait_seconds": 221,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-01-07",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764738940,
+        "wait_seconds": 227,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-02-00",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764736000,
+        "wait_seconds": 205,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-02-01",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764736420,
+        "wait_seconds": 212,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-02-02",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764736840,
+        "wait_seconds": 219,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-02-03",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764737260,
+        "wait_seconds": 226,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-02-04",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764737680,
+        "wait_seconds": 233,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-02-05",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764738100,
+        "wait_seconds": 240,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-02-06",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764738520,
+        "wait_seconds": 247,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-02-07",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764738940,
+        "wait_seconds": 254,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-03-00",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764736000,
+        "wait_seconds": 195,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-03-01",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764736420,
+        "wait_seconds": 201,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-03-02",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764736840,
+        "wait_seconds": 207,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-03-03",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764737260,
+        "wait_seconds": 213,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-03-04",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764737680,
+        "wait_seconds": 219,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-03-05",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764738100,
+        "wait_seconds": 225,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-03-06",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764738520,
+        "wait_seconds": 231,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "hist-S2-03-07",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764738940,
+        "wait_seconds": 237,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-01-00",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764740030,
+        "wait_seconds": 205.0,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-01-01",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764740085,
+        "wait_seconds": 215.0,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-01-02",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764740140,
+        "wait_seconds": 220.0,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-01-03",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764740195,
+        "wait_seconds": 210.0,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-01-04",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764740250,
+        "wait_seconds": 225.0,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-01-05",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-01",
+        "event_ts": 1764740305,
+        "wait_seconds": 218.0,
+        "cancelled": false,
+        "display_position": 2,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-03-00",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764740040,
+        "wait_seconds": 215.0,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-03-01",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764740095,
+        "wait_seconds": 225.0,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-03-02",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764740150,
+        "wait_seconds": 230.0,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-03-03",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764740205,
+        "wait_seconds": 220.0,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-03-04",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764740260,
+        "wait_seconds": 235.0,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-03-05",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "control",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-03",
+        "event_ts": 1764740315,
+        "wait_seconds": 228.0,
+        "cancelled": false,
+        "display_position": 3,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-02-00",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764740020,
+        "wait_seconds": 760.0,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-02-01",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764740065,
+        "wait_seconds": 820.0,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-02-02",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764740110,
+        "wait_seconds": 905.0,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-02-03",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764740155,
+        "wait_seconds": 1050.0,
+        "cancelled": true,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-02-04",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764740200,
+        "wait_seconds": 880.0,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-02-05",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764740245,
+        "wait_seconds": 960.0,
+        "cancelled": false,
+        "display_position": 1,
+        "meal_period": "lunch"
+      },
+      {
+        "event_id": "eval-S2-02-06",
+        "experiment_id": "exp_south_lunch_eta_v1",
+        "arm_name": "eta_live_badge",
+        "canteen_id": "south_hall_2",
+        "stall_id": "S2-02",
+        "event_ts": 1764740290,
+        "wait_seconds": 1100.0,
+        "cancelled": true,
+        "display_position": 1,
+        "meal_period": "lunch"
+      }
+    ],
+    "stall_candidates_for_ranking": [
+      {
+        "stall_id": "S2-01",
+        "queue_penalty_raw": 215.0,
+        "dish_affinity_raw": 0.62,
+        "kitchen_throughput_raw": 120.0,
+        "display_position": 2,
+        "observed_click_rate": 0.21
+      },
+      {
+        "stall_id": "S2-02",
+        "queue_penalty_raw": 925.0,
+        "dish_affinity_raw": 0.55,
+        "kitchen_throughput_raw": 80.0,
+        "display_position": 1,
+        "observed_click_rate": 0.18
+      },
+      {
+        "stall_id": "S2-03",
+        "queue_penalty_raw": 225.0,
+        "dish_affinity_raw": 0.71,
+        "kitchen_throughput_raw": 135.0,
+        "display_position": 3,
+        "observed_click_rate": 0.24
+      }
+    ]
+  },
+  "post_disposition_requests": [
+    {
+      "request_id": "req-south-lunch-post-000",
+      "student_id": "stu-south-lunch-post-00",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764740900,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-001",
+      "student_id": "stu-south-lunch-post-01",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764740920,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-002",
+      "student_id": "stu-south-lunch-post-02",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764740940,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-003",
+      "student_id": "stu-south-lunch-post-03",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764740960,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-004",
+      "student_id": "stu-south-lunch-post-04",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764740980,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-005",
+      "student_id": "stu-south-lunch-post-05",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764741000,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-006",
+      "student_id": "stu-south-lunch-post-06",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764741020,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-007",
+      "student_id": "stu-south-lunch-post-07",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764741040,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-008",
+      "student_id": "stu-south-lunch-post-08",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764741060,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-009",
+      "student_id": "stu-south-lunch-post-09",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764741080,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-010",
+      "student_id": "stu-south-lunch-post-10",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764741100,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-lunch-post-011",
+      "student_id": "stu-south-lunch-post-11",
+      "canteen_id": "south_hall_2",
+      "meal_period": "lunch",
+      "event_ts": 1764741120,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-000",
+      "student_id": "stu-south-dinner-00",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756000,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-001",
+      "student_id": "stu-south-dinner-01",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756025,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-002",
+      "student_id": "stu-south-dinner-02",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756050,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-003",
+      "student_id": "stu-south-dinner-03",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756075,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-004",
+      "student_id": "stu-south-dinner-04",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756100,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-005",
+      "student_id": "stu-south-dinner-05",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756125,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-006",
+      "student_id": "stu-south-dinner-06",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756150,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-007",
+      "student_id": "stu-south-dinner-07",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756175,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-008",
+      "student_id": "stu-south-dinner-08",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756200,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-009",
+      "student_id": "stu-south-dinner-09",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756225,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-010",
+      "student_id": "stu-south-dinner-10",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756250,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-011",
+      "student_id": "stu-south-dinner-11",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756275,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-012",
+      "student_id": "stu-south-dinner-12",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756300,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-013",
+      "student_id": "stu-south-dinner-13",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756325,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-014",
+      "student_id": "stu-south-dinner-14",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756350,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-015",
+      "student_id": "stu-south-dinner-15",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756375,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-016",
+      "student_id": "stu-south-dinner-16",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756400,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-017",
+      "student_id": "stu-south-dinner-17",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756425,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-018",
+      "student_id": "stu-south-dinner-18",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756450,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-019",
+      "student_id": "stu-south-dinner-19",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756475,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-020",
+      "student_id": "stu-south-dinner-20",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756500,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-021",
+      "student_id": "stu-south-dinner-21",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756525,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-022",
+      "student_id": "stu-south-dinner-22",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756550,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    },
+    {
+      "request_id": "req-south-dinner-post-023",
+      "student_id": "stu-south-dinner-23",
+      "canteen_id": "south_hall_2",
+      "meal_period": "dinner",
+      "event_ts": 1764756575,
+      "channel": "campus_miniapp",
+      "stall_candidates": [
+        "S2-01",
+        "S2-02",
+        "S2-03"
+      ]
+    }
+  ]
+}

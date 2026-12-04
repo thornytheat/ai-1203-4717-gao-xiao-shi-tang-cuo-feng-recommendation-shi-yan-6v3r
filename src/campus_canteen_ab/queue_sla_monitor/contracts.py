@@ -19,6 +19,7 @@ class QueueTelemetryEvent:
     wait_seconds: float
     cancelled: bool
     display_position: int = 1
+    meal_period: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -31,6 +32,7 @@ class QueueTelemetryEvent:
             "wait_seconds": self.wait_seconds,
             "cancelled": self.cancelled,
             "display_position": self.display_position,
+            "meal_period": self.meal_period,
         }
 
     @classmethod
@@ -45,6 +47,7 @@ class QueueTelemetryEvent:
             wait_seconds=float(payload["wait_seconds"]),
             cancelled=bool(payload["cancelled"]),
             display_position=int(payload.get("display_position", 1)),
+            meal_period=str(payload.get("meal_period", "") or ""),
         )
 
 

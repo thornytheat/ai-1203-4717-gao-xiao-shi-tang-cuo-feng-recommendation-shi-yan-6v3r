@@ -6,18 +6,22 @@ import math
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from .contracts import (
+    BatchStaleVersionError,
     CanteenExperiment,
     CatalogSnapshot,
     CatalogValidationError,
     ExperimentLayerConfig,
     ExperimentNotFoundError,
     ExperimentStatus,
+    MealOverrideChange,
+    MealSplitOverride,
     QuotaConservationError,
     StaleVersionError,
     TrafficBucketSlice,
+    VersionConflictDetail,
     VersionUpdateReceipt,
 )
 
@@ -144,6 +148,7 @@ class CanteenExperimentCatalog:
                     version INTEGER NOT NULL,
                     priority INTEGER NOT NULL DEFAULT 10,
                     updated_at TEXT NOT NULL,
+                    meal_overrides_json TEXT NOT NULL DEFAULT '{}',
                     FOREIGN KEY (layer_id) REFERENCES experiment_layers(layer_id)
                 );
 
@@ -167,6 +172,15 @@ class CanteenExperimentCatalog:
                 );
                 """
             )
+            existing_columns = {
+                row["name"]
+                for row in conn.execute("PRAGMA table_info(canteen_experiments)").fetchall()
+            }
+            if "meal_overrides_json" not in existing_columns:
+                conn.execute(
+                    "ALTER TABLE canteen_experiments "
+                    "ADD COLUMN meal_overrides_json TEXT NOT NULL DEFAULT '{}'"
+                )
 
     def upsert_layer(self, layer: ExperimentLayerConfig) -> ExperimentLayerConfig:
         if not layer.layer_id.strip() or not layer.salt.strip():
@@ -329,6 +343,12 @@ class CanteenExperimentCatalog:
 
     def _row_to_experiment(self, row: sqlite3.Row) -> CanteenExperiment:
         raw_slices = json.loads(row["bucket_slices_json"])
+        raw_overrides = json.loads(row["meal_overrides_json"] or "{}")
+        meal_overrides = {
+            str(meal_period): MealSplitOverride.from_dict(raw_override)
+            for meal_period, raw_override in raw_overrides.items()
+            if isinstance(raw_override, dict)
+        }
         return CanteenExperiment(
             experiment_id=row["experiment_id"],
             name=row["name"],
@@ -343,6 +363,7 @@ class CanteenExperimentCatalog:
             version=int(row["version"]),
             priority=int(row["priority"]),
             updated_at=row["updated_at"],
+            meal_overrides=meal_overrides,
         )
 
     def get_experiment(self, experiment_id: str) -> CanteenExperiment:
@@ -555,6 +576,175 @@ class CanteenExperimentCatalog:
                 (experiment_id,),
             ).fetchall()
         return [dict(row) for row in rows]
+
+    def apply_meal_overrides_batch(
+        self,
+        changes: Sequence[MealOverrideChange],
+    ) -> tuple[VersionUpdateReceipt, ...]:
+        """Apply a whole batch of meal-scoped guardrail overrides atomically.
+
+        Every change is checked against ``canteen_experiments.version`` inside one
+        ``BEGIN IMMEDIATE`` transaction. If any experiment drifted (concurrent weight
+        tuning / rollback), :class:`BatchStaleVersionError` is raised with ALL
+        conflicts and the transaction rolls back — the entire decision batch is
+        rejected and no experiment is mutated.
+
+        The canonical ``bucket_slices`` are never rewritten: a lunch override only
+        changes routing for the overridden ``meal_period``, so a shared experiment's
+        dinner split stays intact.
+        """
+        if not changes:
+            return ()
+
+        timestamp = _utc_now_iso()
+        receipts: list[VersionUpdateReceipt] = []
+        conflicts: list[VersionConflictDetail] = []
+
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            staged: list[
+                tuple[MealOverrideChange, sqlite3.Row, dict[str, Any], MealSplitOverride]
+            ] = []
+
+            for change in changes:
+                if not change.experiment_id.strip() or not change.meal_period.strip():
+                    raise CatalogValidationError(
+                        "MealOverrideChange requires experiment_id and meal_period"
+                    )
+                row = conn.execute(
+                    "SELECT * FROM canteen_experiments WHERE experiment_id = ?",
+                    (change.experiment_id,),
+                ).fetchone()
+                if row is None:
+                    raise ExperimentNotFoundError(
+                        f"Experiment '{change.experiment_id}' not found"
+                    )
+                current_version = int(row["version"])
+                if current_version != change.expected_version:
+                    conflicts.append(
+                        VersionConflictDetail(
+                            experiment_id=change.experiment_id,
+                            expected_version=change.expected_version,
+                            current_version=current_version,
+                        )
+                    )
+                    continue
+
+                raw_overrides = json.loads(row["meal_overrides_json"] or "{}")
+                existing_raw = raw_overrides.get(change.meal_period)
+                existing_override = (
+                    MealSplitOverride.from_dict(existing_raw)
+                    if isinstance(existing_raw, dict)
+                    else None
+                )
+                if change.action == "COORDINATED_ROLLBACK":
+                    new_override = MealSplitOverride(
+                        meal_period=change.meal_period,
+                        control_only=True,
+                        blocked_stalls=(),
+                        action_key=change.action_key,
+                        updated_at=timestamp,
+                    )
+                elif change.action == "LOCAL_PUSH_STOP":
+                    merged_blocked = tuple(
+                        sorted(
+                            set(
+                                list(existing_override.blocked_stalls if existing_override else ())
+                                + list(change.stall_ids)
+                            )
+                        )
+                    )
+                    new_override = MealSplitOverride(
+                        meal_period=change.meal_period,
+                        control_only=bool(existing_override.control_only if existing_override else False),
+                        blocked_stalls=merged_blocked,
+                        action_key=change.action_key or (existing_override.action_key if existing_override else ""),
+                        updated_at=timestamp,
+                    )
+                else:
+                    raise CatalogValidationError(
+                        f"Unsupported meal override action: {change.action!r}"
+                    )
+                raw_overrides[change.meal_period] = new_override.to_dict()
+                staged.append((change, row, raw_overrides, new_override))
+
+            if conflicts:
+                raise BatchStaleVersionError(conflicts)
+
+            for change, row, raw_overrides, new_override in staged:
+                new_version = change.expected_version + 1
+                cursor = conn.execute(
+                    """
+                    UPDATE canteen_experiments
+                    SET meal_overrides_json = ?,
+                        version = ?,
+                        updated_at = ?
+                    WHERE experiment_id = ? AND version = ?
+                    """,
+                    (
+                        json.dumps(raw_overrides, ensure_ascii=False),
+                        new_version,
+                        timestamp,
+                        change.experiment_id,
+                        change.expected_version,
+                    ),
+                )
+                if cursor.rowcount == 0:
+                    latest = conn.execute(
+                        "SELECT version FROM canteen_experiments WHERE experiment_id = ?",
+                        (change.experiment_id,),
+                    ).fetchone()
+                    raise BatchStaleVersionError(
+                        [
+                            VersionConflictDetail(
+                                experiment_id=change.experiment_id,
+                                expected_version=change.expected_version,
+                                current_version=int(latest["version"]) if latest else -1,
+                            )
+                        ]
+                    )
+
+                conn.execute(
+                    """
+                    INSERT INTO experiment_revisions (
+                        experiment_id, previous_version, new_version, status, actor, reason, payload_json, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        change.experiment_id,
+                        change.expected_version,
+                        new_version,
+                        row["status"],
+                        change.actor,
+                        change.reason,
+                        json.dumps(
+                            {
+                                "guardrail_batch": True,
+                                "meal_period": change.meal_period,
+                                "guardrail_action": change.action,
+                                "stall_ids": list(change.stall_ids),
+                                "action_key": change.action_key,
+                                "meal_override": new_override.to_dict(),
+                                "meal_overrides": raw_overrides,
+                            },
+                            ensure_ascii=False,
+                        ),
+                        timestamp,
+                    ),
+                )
+                receipts.append(
+                    VersionUpdateReceipt(
+                        experiment_id=change.experiment_id,
+                        previous_version=change.expected_version,
+                        new_version=new_version,
+                        status=ExperimentStatus(row["status"]),
+                        actor=change.actor,
+                        reason=change.reason,
+                        updated_at=timestamp,
+                    )
+                )
+
+        return tuple(receipts)
 
     def bootstrap_from_config(self, config_path: str | Path) -> CatalogSnapshot:
         payload = json.loads(Path(config_path).read_text(encoding="utf-8"))

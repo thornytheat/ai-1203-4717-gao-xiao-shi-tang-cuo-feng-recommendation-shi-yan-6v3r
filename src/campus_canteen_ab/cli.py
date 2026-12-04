@@ -49,6 +49,15 @@ def build_parser() -> argparse.ArgumentParser:
     sla_cmd.add_argument("--events-file", required=True)
     sla_cmd.add_argument("--cutoff-ts", type=int, required=True)
 
+    gd_eval_cmd = subparsers.add_parser(
+        "guardrail-evaluate",
+        help="Stall x meal-period verifiable evidence verdict (LOCAL_PUSH_STOP vs COORDINATED_ROLLBACK)",
+    )
+    gd_eval_cmd.add_argument("--experiment-id", required=True)
+    gd_eval_cmd.add_argument("--events-file", required=True)
+    gd_eval_cmd.add_argument("--cutoff-ts", type=int, required=True)
+    gd_eval_cmd.add_argument("--meal-period", default="lunch")
+
     scenario_cmd = subparsers.add_parser(
         "run-scenario",
         help="Execute an end-to-end sample scenario JSON (routing, SRM, SLA, kill-switch, export)",
@@ -58,6 +67,13 @@ def build_parser() -> argparse.ArgumentParser:
     export_cmd = subparsers.add_parser("export-ledger", help="Atomically export exposure ledger")
     export_cmd.add_argument("--experiment-id", help="Optional experiment filter")
     export_cmd.add_argument("--output", help="Optional output JSON path")
+
+    history_cmd = subparsers.add_parser(
+        "guardrail-history",
+        help="Query experiment revision trail and meal-scoped guardrail action history",
+    )
+    history_cmd.add_argument("--experiment-id", required=True)
+    history_cmd.add_argument("--meal-period", help="Optional meal period filter")
 
     serve_cmd = subparsers.add_parser("serve", help="Start stdlib ThreadingHTTPServer API")
     serve_cmd.add_argument("--host", default="0.0.0.0")
@@ -121,6 +137,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         _emit_json(pipeline.evaluate_queue_sla(args.experiment_id, events, args.cutoff_ts).to_dict())
         return 0
 
+    if args.command == "guardrail-evaluate":
+        pipeline.bootstrap()
+        raw_payload = json.loads(Path(args.events_file).read_text(encoding="utf-8"))
+        if isinstance(raw_payload, dict):
+            raw_events = raw_payload.get("events") or raw_payload.get("queue_telemetry_events", [])
+        else:
+            raw_events = raw_payload
+        events = [QueueTelemetryEvent.from_dict(item) for item in raw_events]
+        report = pipeline.evaluate_stall_guardrails(
+            args.experiment_id, events, args.cutoff_ts, args.meal_period
+        )
+        _emit_json(report.to_dict())
+        return 0
+
     if args.command == "run-scenario":
         _emit_json(pipeline.process_scenario_file(args.input))
         return 0
@@ -132,6 +162,18 @@ def main(argv: Sequence[str] | None = None) -> int:
             experiment_id=args.experiment_id,
         )
         _emit_json(receipt.to_dict())
+        return 0
+
+    if args.command == "guardrail-history":
+        pipeline.bootstrap()
+        history = pipeline.get_experiment_revisions(args.experiment_id)
+        if getattr(args, "meal_period", None):
+            history["guardrail_actions"] = [
+                item
+                for item in history["guardrail_actions"]
+                if item["meal_period"] == args.meal_period
+            ]
+        _emit_json(history)
         return 0
 
     if args.command == "serve":

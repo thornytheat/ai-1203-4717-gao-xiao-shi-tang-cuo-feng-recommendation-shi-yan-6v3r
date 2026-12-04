@@ -152,6 +152,32 @@ class SaltBucketRouter:
                 reason_code="KILL_SWITCH_CONTROL_FALLBACK",
             )
 
+        # Meal-scoped guardrail disposition (TRAP-55): a coordinated rollback for
+        # one meal period forces the control arm ONLY for that meal. The canonical
+        # bucket slices are untouched, so e.g. a shared lunch+dinner experiment's
+        # dinner split keeps its original weights.
+        meal_override = experiment.meal_overrides.get(request.meal_period)
+        if meal_override is not None and meal_override.control_only:
+            return BucketAssignment(
+                request_id=request.request_id,
+                student_id=request.student_id,
+                canteen_id=request.canteen_id,
+                meal_period=request.meal_period,
+                layer_id=experiment.layer_id,
+                experiment_id=experiment.experiment_id,
+                experiment_version=experiment.version,
+                bucket_id=bucket_id,
+                assigned_arm=experiment.control_arm,
+                is_fallback=True,
+                is_late=is_late,
+                lateness_sec=lateness_sec,
+                watermark_ts=watermark_ts,
+                routing_status=routing_status,
+                reason_code="GUARDRAIL_MEAL_COORDINATED_ROLLBACK",
+                guardrail_action="COORDINATED_ROLLBACK",
+                guardrail_blocked_stalls=(),
+            )
+
         matched_arm = experiment.control_arm
         is_fallback = True
         reason_code = "SLICE_UNMATCHED_FALLBACK"
@@ -161,6 +187,21 @@ class SaltBucketRouter:
                 is_fallback = False
                 reason_code = "LATE_WINDOW_BUCKET_MATCH" if is_late else "BUCKET_MATCH"
                 break
+
+        # Local push-stop (TRAP-55): the stopped stalls are suppressed from this
+        # request's candidate context and the assignment carries the enforcement
+        # marker. Arm bucketing itself is unchanged (the experiment keeps running
+        # for the rest of the same meal segment).
+        guardrail_action = ""
+        blocked_in_request: tuple[str, ...] = ()
+        if meal_override is not None and meal_override.blocked_stalls:
+            blocked_set = set(meal_override.blocked_stalls)
+            blocked_in_request = tuple(
+                stall_id for stall_id in request.stall_candidates if stall_id in blocked_set
+            )
+            if blocked_in_request:
+                guardrail_action = "LOCAL_PUSH_STOP"
+                reason_code = "GUARDRAIL_LOCAL_PUSH_STOP_ENFORCED"
 
         return BucketAssignment(
             request_id=request.request_id,
@@ -178,6 +219,8 @@ class SaltBucketRouter:
             watermark_ts=watermark_ts,
             routing_status=routing_status,
             reason_code=reason_code,
+            guardrail_action=guardrail_action,
+            guardrail_blocked_stalls=blocked_in_request,
         )
 
     def route_request(

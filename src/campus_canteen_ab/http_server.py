@@ -12,6 +12,11 @@ from campus_canteen_ab.canteen_exp_catalog import (
     ExperimentStatus,
     StaleVersionError,
 )
+from campus_canteen_ab.guardrail_disposition import (
+    BatchVersionConflictError,
+    DispositionBatchRequest,
+    GuardrailDispositionError,
+)
 from campus_canteen_ab.queue_sla_monitor import QueueTelemetryEvent, StallCandidateScore
 from campus_canteen_ab.salt_bucket_router import DiningRequest, InvalidRequestError
 from campus_canteen_ab.slot_conflict_matrix import CycleDependencyError, SlotConflictError
@@ -23,6 +28,7 @@ ROUTE_DIRECTORY: list[dict[str, str]] = [
     {"method": "GET", "path": "/healthz", "summary": "Service liveness and SQLite WAL status"},
     {"method": "GET", "path": "/routes", "summary": "List available HTTP endpoints"},
     {"method": "GET", "path": "/api/experiments", "summary": "List canteen experiments and bucket slices"},
+    {"method": "GET", "path": "/api/experiments/revisions", "summary": "Query per-experiment before/after version revision trail"},
     {"method": "POST", "path": "/api/experiments/weights", "summary": "Optimistic-lock update of arm weights"},
     {"method": "POST", "path": "/api/route", "summary": "Route campus dining requests via orthogonal salted buckets"},
     {"method": "POST", "path": "/api/conflicts/audit", "summary": "Audit stall mutex conflict matrix and dependency DAG"},
@@ -30,6 +36,12 @@ ROUTE_DIRECTORY: list[dict[str, str]] = [
     {"method": "POST", "path": "/api/sla/evaluate", "summary": "Evaluate queue wait and cancel-rate SLA guardrails"},
     {"method": "POST", "path": "/api/stalls/rank", "summary": "Calibrate multi-channel stall scores with IPS debiasing"},
     {"method": "POST", "path": "/api/kill-switch/evaluate", "summary": "Evaluate guardrails and apply rollback kill-switch"},
+    {"method": "POST", "path": "/api/guardrail/stall-evaluate", "summary": "Stall x meal-period verifiable queue evidence and local-stop/coordinated-rollback verdict"},
+    {"method": "POST", "path": "/api/guardrail/adjudicate", "summary": "Adjudicate stall evidence and optionally apply the idempotent version-checked disposition batch"},
+    {"method": "POST", "path": "/api/guardrail/disposition", "summary": "One-shot guardrail disposition (evaluate + apply)"},
+    {"method": "POST", "path": "/api/guardrail/apply", "summary": "Apply a client-built idempotent disposition batch with whole-batch version guard"},
+    {"method": "GET", "path": "/api/guardrail/actions", "summary": "Query guardrail disposition action history and before/after versions"},
+    {"method": "GET", "path": "/api/guardrail/active", "summary": "List active meal-scoped stall blocks and coordinated rollback overrides"},
     {"method": "GET", "path": "/api/ledger/consistency", "summary": "Verify exposure ledger version and fallback invariants"},
     {"method": "POST", "path": "/api/ledger/export", "summary": "Atomically export exposure ledger snapshot JSON"},
 ]
@@ -108,6 +120,55 @@ class CanteenAbRequestHandler(BaseHTTPRequestHandler):
                         "count": len(experiments),
                         "experiments": [item.to_dict() for item in experiments],
                     },
+                )
+                return
+
+            if path == "/api/experiments/revisions":
+                exp_id = query.get("experiment_id", [""])[0]
+                if not exp_id:
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": "query parameter experiment_id is required"},
+                    )
+                    return
+                self._send_json(
+                    HTTPStatus.OK,
+                    self.server.pipeline.get_experiment_revisions(exp_id),
+                )
+                return
+
+            if path.startswith("/api/experiments/") and path.endswith("/revisions"):
+                exp_id = path[len("/api/experiments/") : -len("/revisions")]
+                self._send_json(
+                    HTTPStatus.OK,
+                    self.server.pipeline.get_experiment_revisions(exp_id),
+                )
+                return
+
+            if path in {"/api/guardrail/actions", "/api/guardrail/history"}:
+                exp_id = query.get("experiment_id", [None])[0]
+                meal_period = query.get("meal_period", [None])[0]
+                idem_key = query.get("idempotency_key", [None])[0]
+                actions = self.server.pipeline.list_guardrail_actions(
+                    experiment_id=exp_id,
+                    meal_period=meal_period,
+                    idempotency_key=idem_key,
+                )
+                self._send_json(
+                    HTTPStatus.OK,
+                    {"count": len(actions), "actions": actions},
+                )
+                return
+
+            if path == "/api/guardrail/active":
+                canteen_id = query.get("canteen_id", [None])[0]
+                meal_period = query.get("meal_period", [None])[0]
+                overrides = self.server.pipeline.list_active_guardrail_overrides(
+                    canteen_id=canteen_id, meal_period=meal_period
+                )
+                self._send_json(
+                    HTTPStatus.OK,
+                    {"count": len(overrides), "active_overrides": overrides},
                 )
                 return
 
@@ -204,6 +265,21 @@ class CanteenAbRequestHandler(BaseHTTPRequestHandler):
                     StallCandidateScore.from_dict(item) for item in body.get("candidates", [])
                 ]
                 method = str(body.get("method", "zscore"))
+                blocked = body.get("blocked_stalls")
+                blocked_tuple = (
+                    tuple(str(item) for item in blocked)
+                    if isinstance(blocked, list)
+                    else ()
+                )
+                if blocked_tuple:
+                    payload = self.server.pipeline.rank_stalls_with_guardrail_basis(
+                        candidates,
+                        blocked_stalls=blocked_tuple,
+                        method=method,
+                        min_remaining_stalls=body.get("min_remaining_stalls"),
+                    )
+                    self._send_json(HTTPStatus.OK, payload)
+                    return
                 ranked = self.server.pipeline.rank_debiased_stalls(candidates, method=method)
                 self._send_json(
                     HTTPStatus.OK,
@@ -233,6 +309,77 @@ class CanteenAbRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, cycle)
                 return
 
+            if path in {
+                "/api/guardrail/stall-evaluate",
+                "/api/guardrail/evaluate",
+                "/api/guardrail/decide",
+                "/api/stall-guardrail/evaluate",
+            }:
+                exp_id = str(body["experiment_id"])
+                cutoff_ts = int(body["cutoff_ts"])
+                meal_period = str(body.get("meal_period", "lunch"))
+                events = [
+                    QueueTelemetryEvent.from_dict(item) for item in body.get("events", [])
+                ]
+                meal_windows = body.get("meal_time_windows")
+                meal_time_windows = (
+                    {
+                        str(key): (int(pair[0]), int(pair[1]))
+                        for key, pair in dict(meal_windows).items()
+                    }
+                    if isinstance(meal_windows, dict)
+                    else None
+                )
+                report = self.server.pipeline.evaluate_stall_guardrails(
+                    exp_id,
+                    events,
+                    cutoff_ts,
+                    meal_period,
+                    meal_time_windows=meal_time_windows,
+                    srm_status=body.get("srm_status"),
+                )
+                self._send_json(HTTPStatus.OK, report.to_dict())
+                return
+
+            if path in {
+                "/api/guardrail/adjudicate",
+                "/api/guardrail/disposition",
+                "/api/guardrail/dispatch",
+            }:
+                exp_id = str(body["experiment_id"])
+                cutoff_ts = int(body["cutoff_ts"])
+                meal_period = str(body.get("meal_period", "lunch"))
+                events = [
+                    QueueTelemetryEvent.from_dict(item) for item in body.get("events", [])
+                ]
+                observed = body.get("observed_counts")
+                outcome = self.server.pipeline.adjudicate_guardrail_disposition(
+                    experiment_id=exp_id,
+                    events=events,
+                    cutoff_ts=cutoff_ts,
+                    meal_period=meal_period,
+                    idempotency_key=body.get("idempotency_key") or None,
+                    actor=str(body.get("actor", "http_guardrail")),
+                    apply=bool(body.get("apply", True)),
+                    observed_counts={
+                        str(key): int(val) for key, val in observed.items()
+                    }
+                    if isinstance(observed, dict)
+                    else None,
+                    include_linked=body.get("include_linked"),
+                )
+                status_code = HTTPStatus.OK
+                if outcome.receipt is not None and outcome.receipt.status == "REJECTED_STALE":
+                    status_code = HTTPStatus.CONFLICT
+                self._send_json(status_code, outcome.to_dict())
+                return
+
+            if path in {"/api/guardrail/apply", "/api/guardrail/submit"}:
+                request = DispositionBatchRequest.from_dict(body)
+                receipt = self.server.pipeline.apply_guardrail_batch(request)
+                self._send_json(HTTPStatus.OK, receipt.to_dict())
+                return
+
             if path == "/api/ledger/export":
                 receipt = self.server.pipeline.export_ledger_snapshot(
                     output_path=body.get("output_path"),
@@ -242,6 +389,15 @@ class CanteenAbRequestHandler(BaseHTTPRequestHandler):
                 return
 
             self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown route: {path}"})
+        except BatchVersionConflictError as exc:
+            self._send_json(
+                HTTPStatus.CONFLICT,
+                {
+                    "error": str(exc),
+                    "code": "BATCH_VERSION_CONFLICT",
+                    "conflicts": [item.to_dict() for item in exc.conflicts],
+                },
+            )
         except StaleVersionError as exc:
             self._send_json(
                 HTTPStatus.CONFLICT,
@@ -256,7 +412,15 @@ class CanteenAbRequestHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.CONFLICT, {"error": str(exc)})
         except ExperimentNotFoundError as exc:
             self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
-        except (CatalogError, InvalidRequestError, SkewAuditError, KeyError, ValueError, json.JSONDecodeError) as exc:
+        except (
+            CatalogError,
+            GuardrailDispositionError,
+            InvalidRequestError,
+            SkewAuditError,
+            KeyError,
+            ValueError,
+            json.JSONDecodeError,
+        ) as exc:
             self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
 
 

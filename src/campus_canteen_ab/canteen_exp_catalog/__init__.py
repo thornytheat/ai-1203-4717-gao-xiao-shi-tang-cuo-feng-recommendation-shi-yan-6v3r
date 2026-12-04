@@ -1,4 +1,5 @@
 from .contracts import (
+    BatchStaleVersionError,
     CanteenExperiment,
     CatalogError,
     CatalogSnapshot,
@@ -6,14 +7,18 @@ from .contracts import (
     ExperimentLayerConfig,
     ExperimentNotFoundError,
     ExperimentStatus,
+    MealOverrideChange,
+    MealSplitOverride,
     QuotaConservationError,
     StaleVersionError,
     TrafficBucketSlice,
+    VersionConflictDetail,
     VersionUpdateReceipt,
 )
 from .service import CanteenExperimentCatalog, allocate_buckets_largest_remainder
 
 __all__ = [
+    "BatchStaleVersionError",
     "CanteenExperiment",
     "CanteenExperimentCatalog",
     "CatalogError",
@@ -22,9 +27,12 @@ __all__ = [
     "ExperimentLayerConfig",
     "ExperimentNotFoundError",
     "ExperimentStatus",
+    "MealOverrideChange",
+    "MealSplitOverride",
     "QuotaConservationError",
     "StaleVersionError",
     "TrafficBucketSlice",
+    "VersionConflictDetail",
     "VersionUpdateReceipt",
     "allocate_buckets_largest_remainder",
 ]

@@ -20,6 +20,7 @@ class RuntimeConfig:
     queue_sla_settings: dict[str, Any]
     fusion_settings: dict[str, Any]
     kill_switch_settings: dict[str, Any]
+    guardrail_disposition_settings: dict[str, Any]
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -34,6 +35,7 @@ class RuntimeConfig:
             "queue_sla_settings": self.queue_sla_settings,
             "fusion_settings": self.fusion_settings,
             "kill_switch_settings": self.kill_switch_settings,
+            "guardrail_disposition_settings": self.guardrail_disposition_settings,
         }
 
 
@@ -95,4 +97,5 @@ def load_runtime_config(
         queue_sla_settings=dict(guardrails.get("queue_sla", {})),
         fusion_settings=dict(guardrails.get("fusion_and_ips", {})),
         kill_switch_settings=dict(guardrails.get("kill_switch", {})),
+        guardrail_disposition_settings=dict(guardrails.get("guardrail_disposition", {})),
     )

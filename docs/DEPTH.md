@@ -16,6 +16,7 @@
 | M5 窗口排队 SLA 护栏与多通道去偏 | 仅用历史窗拟合防穿越基线、评估排队退单恶化并执行多通道 IPS 去偏排序 | `POST /api/sla/evaluate` | `src/campus_canteen_ab/queue_sla_monitor/contracts.py` `src/campus_canteen_ab/queue_sla_monitor/service.py` | `tests/test_queue_sla_monitor.py` |
 | M6 自动熔断开关与版本控制 | 在排队恶化或 SRM 严重偏移时回切基线、递增版本并拒绝陈旧状态回写 | `POST /api/kill-switch/evaluate` | `src/campus_canteen_ab/auto_kill_switch/contracts.py` `src/campus_canteen_ab/auto_kill_switch/service.py` | `tests/test_auto_kill_switch.py` |
 | M7 曝光账本与原子快照导出 | 幂等落盘绑定版本、矩阵哈希与熔断状态的曝光记录并原子导出 JSON | `POST /api/ledger/export` | `src/campus_canteen_ab/ab_exposure_ledger/contracts.py` `src/campus_canteen_ab/ab_exposure_ledger/service.py` | `tests/test_ab_exposure_ledger.py` |
+| M8 餐段×档口护栏处置与批次乐观锁 | 按可核实档口证据裁定局部停推/联动回切，处置经餐段覆盖直接改变分流，批次版本整批拒收、幂等重试、前后版本可查 | `POST /api/guardrail/adjudicate` `POST /api/guardrail/apply` `GET /api/guardrail/actions` `GET /api/experiments/revisions` | `src/campus_canteen_ab/guardrail_disposition/contracts.py` `src/campus_canteen_ab/guardrail_disposition/service.py`（别名 `guardrail_action.py`、`guardrail/`、`meal_scoped_guardrail/`、`meal_guardrail.py`） | `tests/test_guardrail_disposition.py` |
 
 ## 陷阱登记
 
@@ -29,6 +30,9 @@
 | TRAP-13 | 食堂弱网扫码导致点餐曝光事件乱序或迟到 10 分钟到达 | 水位线前推后直接丢弃迟到事件导致曝光漏记 | 按食堂维护单调水位线与 `allowed_lateness_sec=600` 宽容窗，窗内迟到事件正常分流并显式标注 `is_late=True` 与 `LATE_ACCEPTED` | `src/campus_canteen_ab/salt_bucket_router/service.py:78` | `tests/test_salt_bucket_router.py::TestSaltBucketRouter::test_trap13_late_out_of_order_event_accepted_and_marked` |
 | TRAP-24 | 10,000 个哈希桶按 `1/3, 1/3, 1/3` 等非整除比例划分 | 各臂各自四舍五入后总桶数出现 9,999 或 10,001 漏桶/越界 | 采用最大余额法（Largest Remainder）并加总守恒断言，保证连续切片精确覆盖 `[0, total_buckets)` | `src/campus_canteen_ab/canteen_exp_catalog/service.py:29` | `tests/test_canteen_exp_catalog.py::TestCanteenExpCatalog::test_trap24_largest_remainder_bucket_conservation` |
 | TRAP-26 | 熔断回切后，并发滞后的运营端或旧任务拿旧版本号回写配额或重新激活 | 陈旧提交静默覆盖熔断态导致故障流量重新放量 | SQLite 事务内执行 `WHERE experiment_id=? AND version=?` 乐观锁更新，版本不匹配立即抛出 `StaleVersionError` 并记审计 | `src/campus_canteen_ab/auto_kill_switch/service.py:128` | `tests/test_auto_kill_switch.py::TestAutoKillSwitch::test_trap26_kill_switch_version_bump_rejects_stale_write` |
+| TRAP-55 | 护栏按整场实验/臂平均判断，午高峰单个档口排队暴涨被同臂健康档口稀释；局部停推后依赖排序的取餐倒计时失去依据；午餐处置误伤共享实验晚餐分流 | 只看臂均值漏报单档口暴涨；或直接把共享实验全局回切 control-only 并改写桶切片，晚餐 50/50 被改成全 control | 下沉到 `(meal_period, stall_id)` 证据并过可核实门禁（样本量/历史基线/时效+哈希事件凭证）；按违约占比、停推后剩余可核实档口数裁定 `LOCAL_PUSH_STOP` vs `COORDINATED_ROLLBACK`，联动沿依赖图覆盖同食堂同餐段下游；处置只写 `meal_overrides` 餐段覆盖，路由器按请求餐段执行，基线切片不变 | `src/campus_canteen_ab/guardrail_disposition/service.py:112` `src/campus_canteen_ab/salt_bucket_router/service.py:155` | `tests/test_guardrail_disposition.py::TestStallGuardrailAdjudication`、`TestStallSpikeScenarioEndToEnd::test_sample_scenario_local_stop_then_lunch_marker_dinner_split_unchanged` |
+| TRAP-56 | 一次裁决涉及多个实验，裁决后并发调权改了其中任一实验版本；逐实验提交会产生“部分生效”的脏批次 | 旧裁决基于旧版本却只对漂移实验失败、其余实验已落处置，状态不可解释 | 批次携带每实验 `expected_version`；目录侧 `apply_meal_overrides_batch` 在单事务 `BEGIN IMMEDIATE` 内校验全部版本，任一漂移抛 `BatchStaleVersionError`（含全部冲突）并回滚，处置服务落 `REJECTED_STALE` 审计后抛 `BatchVersionConflictError`，HTTP 409 | `src/campus_canteen_ab/canteen_exp_catalog/service.py:577` | `tests/test_guardrail_disposition.py::TestGuardrailBatchIdempotencyAndVersionGuard::test_concurrent_weight_change_rejects_entire_old_batch` |
+| TRAP-57 | 网络重试/守护进程重跑导致同一护栏处置被执行多次，版本连跳、重复停推 | 无幂等键或幂等只覆盖账本曝光，处置配置被重复提交 | `guardrail_disposition_batches.idempotency_key` 主键 + `guardrail_actions.action_key` 唯一；同键重试回放原回执（`replayed=True`、`replay_count` 递增），不再进入目录写；成功批次每个 item 的前后版本写入 `experiment_revisions` 与动作记录，`GET /api/experiments/revisions` 可查 | `src/campus_canteen_ab/guardrail_disposition/service.py:330` | `tests/test_guardrail_disposition.py::TestGuardrailBatchIdempotencyAndVersionGuard::test_retry_same_disposition_applies_once_and_versions_are_queryable`、`TestGuardrailHttpApi::test_http_evaluate_adjudicate_retry_history_and_batch_409` |
 
 ## 对账与不变量规则
 
@@ -38,6 +42,10 @@
 - 尺度不变不变量：对任一推荐评分通道整体乘以任意正常数（如 `1000x`），Z-Score 与 RRF 融合排序结果完全不变。
 - 熔断零串流不变量：曝光账本中所有 `kill_switch_state == "KILLED_FALLBACK_CONTROL"` 的记录必须全部命中 `control_arm`，且 `total_entries == on_time_entries + late_accepted_entries`。
 - 原子导出校验：曝光账本导出先写临时文件并 `fsync`，再经 `os.replace` 替换目标文件，导出目录无残留 `.tmp` 文件且内嵌 `sha256_checksum` 与记录序列化结果一致。
+- 餐段隔离不变量（TRAP-55）：对同时覆盖 `lunch`/`dinner` 的共享实验应用午餐护栏处置后，`bucket_slices` 与各臂桶数逐片不变；晚餐路由回执不含 `guardrail_action`/`guardrail_blocked_stalls`，且晚餐各基线臂均观测到流量；午餐联动回切的回执全部命中 `control_arm` 并以 `GUARDRAIL_MEAL_COORDINATED_ROLLBACK` 入账。
+- 批次整批拒收不变量（TRAP-56）：处置批次提交时任一受影响实验当前版本 ≠ 批次 `expected_version`，则批次内所有实验的 `version`、`meal_overrides` 与修订表均无新增，`guardrail_actions` 仅出现 `REJECTED_STALE` 记录。
+- 处置幂等不变量（TRAP-57）：同一 `idempotency_key` 重试任意次，成功批次对应的 `experiment_revisions` 新增行数与 `guardrail_actions` 中 `APPLIED` 行数保持每个 item 恰好一条；重试回执 `replayed=True` 且前后版本与首次回执一致。
+- 证据可核实不变量（TRAP-55）：`LOCAL_PUSH_STOP` 的 `stall_ids` 必须全部来自 `verifiable=True` 的 `StallQueueEvidence`；不可核实的极端信号只会触发 `COORDINATED_ROLLBACK`。
 
 ## 已知不覆盖
 
